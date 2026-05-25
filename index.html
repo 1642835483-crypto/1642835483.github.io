@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人作品集 | 游戏运营</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: "PingFang SC","Microsoft YaHei",sans-serif;
+      background:#0f1115;
+      color:#f5f5f5;
+      line-height:1.7;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* 导航栏 */
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      background:rgba(15,17,21,0.85);
+      backdrop-filter: blur(10px);
+      z-index:999;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 0;
+    }
+
+    .logo{
+      font-size:22px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:#cfcfcf;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#00d2ff;
+    }
+
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:
+      linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(15,17,21,1)),
+      url('https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=2070&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content{
+      max-width:700px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:8px 18px;
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:999px;
+      margin-bottom:25px;
+      color:#9ecfff;
+      font-size:14px;
+    }
+
+    .hero h1{
+      font-size:64px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      color:#b9b9b9;
+      font-size:18px;
+      margin-bottom:35px;
+    }
+
+    .hero-btns{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:12px;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .btn-primary{
+      background:#00d2ff;
+      color:#000;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,0.15);
+      color:#fff;
+    }
+
+    .btn-secondary:hover{
+      background:#1a1d24;
+    }
+
+    /* section */
+    section{
+      padding:110px 0;
+    }
+
+    .section-title{
+      font-size:42px;
+      margin-bottom:18px;
+    }
+
+    .section-desc{
+      color:#9e9e9e;
+      margin-bottom:60px;
+      max-width:700px;
+    }
+
+    /* about */
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+    }
+
+    .about-card{
+      background:#171a21;
+      padding:40px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .about-card h3{
+      margin-bottom:20px;
+      font-size:24px;
+    }
+
+    .about-card p{
+      color:#bdbdbd;
+    }
+
+    /* projects */
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:#171a21;
+      border-radius:24px;
+      overflow:hidden;
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .project-card:hover{
+      transform:translateY(-6px);
+    }
+
+    .project-content{
+      padding:28px;
+    }
+
+    .project-tag{
+      color:#00d2ff;
+      font-size:14px;
+      margin-bottom:10px;
+    }
+
+    .project-title{
+      font-size:24px;
+      margin-bottom:15px;
+    }
+
+    .project-text{
+      color:#bdbdbd;
+      margin-bottom:20px;
+    }
+
+    .project-link{
+      color:#fff;
+      font-weight:600;
+    }
+
+    /* skills */
+    .skills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .skill{
+      padding:12px 18px;
+      background:#171a21;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    /* footer */
+    footer{
+      border-top:1px solid rgba(255,255,255,0.05);
+      padding:50px 0;
+      text-align:center;
+      color:#8e8e8e;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .about-grid{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .section-title{
+        font-size:32px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 导航栏 -->
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">PORTFOLIO</div>
+
+      <div class="nav-links">
+        <a href="#about">关于我</a>
+        <a href="#projects">项目</a>
+        <a href="#skills">技能</a>
+        <a href="#contact">联系</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 首页 -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="tag">
+          GAME COMMUNITY / CONTENT OPERATION
+        </div>
+
+        <h1>
+          游戏运营<br>
+          个人作品集
+        </h1>
+
+        <p>
+          专注游戏社区、内容传播与电竞生态研究。<br>
+          持续关注玩家情绪、社区活跃与用户增长逻辑。
+        </p>
+
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">
+            查看项目
+          </a>
+
+          <a href="#contact" class="btn btn-secondary">
+            联系我
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我 -->
+  <section id="about">
+    <div class="container">
+
+      <h2 class="section-title">关于我</h2>
+
+      <p class="section-desc">
+        从校园电竞社群到内容运营，我长期关注游戏社区生态、玩家情绪与传播逻辑，
+        希望未来持续深耕游戏运营与电竞方向。
+      </p>
+
+      <div class="about-grid">
+
+        <div class="about-card">
+          <h3>社区运营</h3>
+
+          <p>
+            负责校园游戏社群维护与活动运营，
+            组织赛事、社区互动与用户沟通，
+            累计覆盖千人规模用户群体。
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>内容运营</h3>
+
+          <p>
+            关注标题策略、点击率、完播率与用户情绪价值，
+            研究游戏内容传播逻辑与社区舆论生态。
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目 -->
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title">项目经历</h2>
+
+      <p class="section-desc">
+        部分游戏运营、社区运营与内容分析项目展示。
+      </p>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=2070&auto=format&fit=crop" alt="">
+
+          <div class="project-content">
+
+            <div class="project-tag">
+              COMMUNITY
+            </div>
+
+            <h3 class="project-title">
+              校园电竞社群运营
+            </h3>
+
+            <p class="project-text">
+              负责校园电竞活动策划与社群维护，
+              组织赛事宣发、玩家互动与社区活跃运营。
+            </p>
+
+            <a href="#" class="project-link">
+              查看详情 →
+            </a>
+
+          </div>
+        </div>
+
+        <div class="project-card">
+
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop" alt="">
+
+          <div class="project-content">
+
+            <div class="project-tag">
+              CONTENT
+            </div>
+
+            <h3 class="project-title">
+              游戏内容运营分析
+            </h3>
+
+            <p class="project-text">
+              研究游戏视频点击率与用户留存，
+              分析标题策略、节奏设计与用户情绪反馈。
+            </p>
+
+            <a href="#" class="project-link">
+              查看详情 →
+            </a>
+
+          </div>
+        </div>
+
+        <div class="project-card">
+
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop" alt="">
+
+          <div class="project-content">
+
+            <div class="project-tag">
+              ESPORTS
+            </div>
+
+            <h3 class="project-title">
+              FPS赛事生态观察
+            </h3>
+
+            <p class="project-text">
+              对FPS赛事模式、社区舆论与玩家生态进行长期观察，
+              输出赛事与用户运营方向分析。
+            </p>
+
+            <a href="#" class="project-link">
+              查看详情 →
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能 -->
+  <section id="skills">
+    <div class="container">
+
+      <h2 class="section-title">技能方向</h2>
+
+      <p class="section-desc">
+        当前重点积累的运营与内容能力。
+      </p>
+
+      <div class="skills">
+
+        <div class="skill">社区运营</div>
+        <div class="skill">内容运营</div>
+        <div class="skill">游戏分析</div>
+        <div class="skill">用户增长</div>
+        <div class="skill">电竞赛事</div>
+        <div class="skill">活动策划</div>
+        <div class="skill">数据分析</div>
+        <div class="skill">AI辅助创作</div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="contact">
+    <div class="container">
+
+      <h2 class="section-title">联系我</h2>
+
+      <p class="section-desc">
+        欢迎交流游戏运营、电竞赛事与内容传播相关方向。
+      </p>
+
+      <div class="about-card">
+
+        <p>
+          邮箱：yourmail@email.com
+        </p>
+
+        <p>
+          微信：yourwechat
+        </p>
+
+        <p>
+          B站：yourbilibili
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer>
+    © 2026 Personal Portfolio
+  </footer>
+
+</body>
+</html>
